@@ -1346,7 +1346,8 @@ async function iniciar() {
 
     const resposta = await fetch(
       "./cronograma.xlsx?v=" +
-      Date.now()
+      Date.now(),
+      { cache: "no-store" }
     );
 
     if (!resposta.ok) {

@@ -353,6 +353,8 @@ O repositório contém `CNAME` com o domínio `calendario.ieww.com.br` e `.nojek
 
 Para usar o GitHub Pages, publique os arquivos na origem configurada para o repositório e configure a hospedagem em **Settings → Pages**. Depois da implantação, verifique a página e o acesso à planilha.
 
+Ao alterar `style.css` ou `script.js`, atualize o parâmetro `?v=` dos dois arquivos em `index.html` para uma versão nova (exemplo: `20261027-01`). Isso faz o navegador buscar os arquivos atualizados. A planilha usa um endereço único por carregamento e `cache: "no-store"`. Se o HTML antigo ainda aparecer após a implantação, recarregue com `Ctrl+Shift+R`.
+
 Em uma cópia do projeto para outro domínio, ajuste ou remova o `CNAME` antes da publicação. Se utilizar um domínio personalizado, configure também o DNS correspondente.
 
 ### Dados publicados
