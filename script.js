@@ -407,6 +407,8 @@ function lerPlanilha(workbook) {
 
   linhas.forEach(linha => {
     registros.push({
+      ano: Number(limparValor(linha["ANO"])) || 2026,
+
       mes: limparValor(
         linha["MÊS"] ||
         linha["MES"]
@@ -488,22 +490,14 @@ function numeroMes(mes) {
   return meses[normalizar(mes)] || "";
 }
 
-function ehListaDeMeses(lista) {
-  return lista.every(item =>
-    ordemMes(item) !== 99
-  );
+function mesComAno(item) {
+  return `${item.mes} ${item.ano}`;
 }
 
 function unicos(lista) {
   const valores = [
     ...new Set(lista.filter(Boolean))
   ];
-
-  if (ehListaDeMeses(valores)) {
-    return valores.sort(
-      (a, b) => ordemMes(a) - ordemMes(b)
-    );
-  }
 
   return valores.sort((a, b) =>
     String(a).localeCompare(
@@ -524,7 +518,8 @@ function disciplinasUnicas() {
 function preencherSelect(
   select,
   valores,
-  textoPadrao
+  textoPadrao,
+  textoOpcao = valor => valor
 ) {
   const valorAtual = select.value;
 
@@ -536,7 +531,7 @@ function preencherSelect(
       document.createElement("option");
 
     option.value = valor;
-    option.textContent = valor;
+    option.textContent = textoOpcao(valor);
 
     select.appendChild(option);
   });
@@ -628,7 +623,7 @@ function dataDaAulaValida(item) {
   hoje.setHours(0, 0, 0, 0);
 
   const dataAula =
-    new Date(2026, mes, dia);
+    new Date(item.ano, mes, dia);
 
   dataAula.setHours(0, 0, 0, 0);
 
@@ -708,7 +703,7 @@ function dataFormatada(item) {
     return item.dia || "-";
   }
 
-  return `${String(item.dia).padStart(2, "0")}/${mes}/2026`;
+  return `${String(item.dia).padStart(2, "0")}/${mes}/${item.ano}`;
 }
 
 function ehPraticaClinica(item) {
@@ -727,7 +722,7 @@ function turmasDisponiveis() {
 
   if (mes) {
     lista = lista.filter(item =>
-      item.mes === mes
+      mesComAno(item) === mes
     );
   }
 
@@ -829,7 +824,7 @@ function atualizarFiltros() {
   if (mesAtual) {
     listaSemUnidade =
       listaSemUnidade.filter(item =>
-        item.mes === mesAtual
+        mesComAno(item) === mesAtual
       );
   }
 
@@ -854,8 +849,9 @@ function atualizarFiltros() {
 
   preencherSelect(
     selects.mes,
-    unicos(base.map(item => item.mes)),
-    "Todos os meses"
+    [...new Set(ordenarAulas(base).filter(item => item.mes).map(mesComAno))],
+    "Todos os meses",
+    valor => valor.slice(0, valor.lastIndexOf(" "))
   );
 
   preencherSelectDisciplina(
@@ -905,7 +901,7 @@ function filtrarDados() {
   return dadosAtivos().filter(item => {
     const correspondeMes =
       !mes ||
-      item.mes === mes;
+      mesComAno(item) === mes;
 
     const correspondeTurma =
       !turma ||
@@ -943,6 +939,11 @@ function escaparHtml(valor) {
 
 function ordenarAulas(lista) {
   return [...lista].sort((a, b) => {
+    const diferencaAno = a.ano - b.ano;
+    if (diferencaAno !== 0) {
+      return diferencaAno;
+    }
+
     const diferencaMes =
       ordemMes(a.mes) -
       ordemMes(b.mes);
@@ -1014,7 +1015,7 @@ function renderizarCards(lista) {
   const grupos = new Map();
   lista.forEach(item => {
     const { nome } = partesDaDisciplina(item);
-    const chave = JSON.stringify([item.mes, item.turma, item.unidade, normalizar(nome),
+    const chave = JSON.stringify([item.ano, item.mes, item.turma, item.unidade, normalizar(nome),
       item.avaliacaoRegular, item.avaliacaoSubstitutiva]);
     if (!grupos.has(chave)) grupos.set(chave, []);
     grupos.get(chave).push(item);
@@ -1035,7 +1036,7 @@ function cardComData(itens) {
   return `
     <article class="card ${cardCinza ? "card-cinza" : ""} ${cardRealizada ? "card-realizada" : ""}">
       <header class="card-cabecalho">
-        <h2>${escaparHtml(item.mes || "Mês não informado")} 2026</h2>
+        <h2>${escaparHtml(item.mes || "Mês não informado")} ${item.ano}</h2>
         <p class="card-unidade">${textoUnidade(item.unidade)}</p>
         <p class="card-turma">Código da turma: <strong>${escaparHtml(item.turma || "-")}</strong></p>
         ${referenteAOutubro ? '<p class="mes-referencia-outubro">Aula referente ao mês de outubro</p>' : ""}

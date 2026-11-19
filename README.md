@@ -7,7 +7,7 @@ O projeto utiliza **HTML, CSS e JavaScript puro**, sem servidor de aplicação, 
 **Domínio configurado:** [calendario.ieww.com.br](https://calendario.ieww.com.br)  
 **Repositório:** [Algor365/cronograma](https://github.com/Algor365/cronograma)
 
-> O calendário acadêmico está sujeito a alterações sem aviso prévio. O ano das aulas está fixado em **2026** no código atual.
+> O calendário acadêmico está sujeito a alterações sem aviso prévio. A coluna `ANO` define o ano de cada aula. Células vazias usam **2026**.
 
 ## Sumário
 
@@ -158,6 +158,7 @@ A aplicação lê **somente a primeira aba** de `cronograma.xlsx`. A primeira li
 | Cabeçalho | Preenchimento esperado | Uso |
 | --- | --- | --- |
 | `MÊS` | Nome completo do mês em português | Filtro, ordenação e data da aula |
+| `ANO` | Ano com quatro dígitos, como `2027`. Vazio usa `2026`. | Ordenação e data da aula |
 | `DIA` | Dia do mês, como `15` | Data da aula e ordenação |
 | `TURMA` | Código da turma | Pesquisa e identificação do cartão |
 | `DISCIPLINA` | Nome da disciplina e modalidade, quando aplicável | Correspondência curricular e título |
@@ -328,13 +329,7 @@ Se também tiver criado uma cópia de segurança ou alterado o código, inclua o
 
 ### Alterar o ano letivo
 
-O ano **2026** aparece em três pontos de `script.js`:
-
-- `dataDaAulaValida()`: construção da data usada na comparação;
-- `dataFormatada()`: composição da data exibida;
-- `cardComData()`: ano no cabeçalho do cartão.
-
-Atualize os três pontos e as datas da planilha ao adaptar o projeto para outro ano. Alterar apenas o texto dos cartões não altera o cálculo de aulas realizadas.
+Preencha a coluna `ANO` nas linhas do novo ano letivo. As aulas de 2026 podem continuar com o ano em branco. Inclua o ano nas datas das avaliações.
 
 ### Personalizar a interface
 
@@ -403,7 +398,6 @@ Para testar datas, utilize registros de exemplo em uma cópia local da planilha.
 
 ## Limitações atuais
 
-- Ano das aulas fixado em 2026, sem coluna de ano utilizada pelo código.
 - Importação restrita à primeira aba da planilha.
 - Dependência de acesso ao CDN para carregar o SheetJS.
 - Ausência de autenticação, painel de edição ou persistência dos filtros.
