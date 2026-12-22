@@ -76,78 +76,38 @@ const MATRIZ_CURRICULAR = [
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Inovação e Tecnologias em Harmonização - Teórica",
-    chave: "inovacao-harmonizacao-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Inovação e Tecnologias em Harmonização - Prática",
-    chave: "inovacao-harmonizacao-pratica"
+    titulo: "Inovação e Tecnologias em Harmonização",
+    chave: "inovacao-harmonizacao"
   },
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimentos Intradérmicos e Intramusculares - Teórica",
-    chave: "intradermicos-intramusculares-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimentos Intradérmicos e Intramusculares - Prática I",
-    chave: "intradermicos-intramusculares-pratica-1"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimentos Intradérmicos e Intramusculares - Prática II",
-    chave: "intradermicos-intramusculares-pratica-2"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimentos Intradérmicos e Intramusculares - Prática III",
-    chave: "intradermicos-intramusculares-pratica-3"
+    titulo: "Procedimentos Intradérmicos e Intramusculares",
+    chave: "intradermicos-intramusculares"
   },
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Toxina Botulínica - Teórica",
-    chave: "toxina-botulinica-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Toxina Botulínica - Prática",
-    chave: "toxina-botulinica-pratica"
+    titulo: "Toxina Botulínica",
+    chave: "toxina-botulinica"
   },
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Bioestimuladores - Teórica",
-    chave: "bioestimuladores-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Bioestimuladores - Prática",
-    chave: "bioestimuladores-pratica"
+    titulo: "Bioestimuladores",
+    chave: "bioestimuladores"
   },
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Preenchedores - Teórica",
-    chave: "preenchedores-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Preenchedores - Prática",
-    chave: "preenchedores-pratica"
+    titulo: "Preenchedores",
+    chave: "preenchedores"
   },
 
   {
     grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Fios de Sustentação - Teórica",
-    chave: "fios-sustentacao-teorica"
-  },
-  {
-    grupo: "Práticas Clinicas / Básicas",
-    titulo: "Procedimento Injetável Estético: Fios de Sustentação - Prática",
-    chave: "fios-sustentacao-pratica"
+    titulo: "Fios de Sustentação",
+    chave: "fios-sustentacao"
   },
 
   {
@@ -315,47 +275,31 @@ function chavesCurricularesDaDisciplina(disciplina) {
     n.includes("inovacao") &&
     n.includes("harmonizacao")
   ) {
-    if (ehTeorica) {
-      chaves.push("inovacao-harmonizacao-teorica");
-    } else if (ehPraticaComum) {
-      chaves.push("inovacao-harmonizacao-pratica");
+    if (ehTeorica || ehPraticaComum) {
+      chaves.push("inovacao-harmonizacao");
     }
   }
 
-if (
-  n.includes("intradermicos") ||
-  n.includes("intramusculares")
-) {
-  if (ehPratica3) {
-    chaves.push("intradermicos-intramusculares-pratica-3");
-  } else if (ehPratica2) {
-    chaves.push("intradermicos-intramusculares-pratica-2");
-  } else if (ehPratica1) {
-    chaves.push("intradermicos-intramusculares-pratica-1");
-  } else if (ehTeorica) {
-    chaves.push("intradermicos-intramusculares-teorica");
-  } else if (ehPraticaComum) {
-    chaves.push("intradermicos-intramusculares-pratica-1");
+  if (
+    (n.includes("intradermicos") || n.includes("intramusculares")) &&
+    (ehTeorica || ehPraticaComum || ehPratica1 || ehPratica2 || ehPratica3)
+  ) {
+    chaves.push("intradermicos-intramusculares");
   }
-}
 
   if (n.includes("toxina botulinica")) {
     if (ehPraticaClinica) {
       chaves.push("pratica-clinica-toxina");
-    } else if (ehTeorica) {
-      chaves.push("toxina-botulinica-teorica");
-    } else if (ehPraticaComum) {
-      chaves.push("toxina-botulinica-pratica");
+    } else if (ehTeorica || ehPraticaComum) {
+      chaves.push("toxina-botulinica");
     }
   }
 
   if (n.includes("bioestimulador")) {
     if (ehPraticaClinica) {
       chaves.push("pratica-clinica-bioestimuladores");
-    } else if (ehTeorica) {
-      chaves.push("bioestimuladores-teorica");
-    } else if (ehPraticaComum) {
-      chaves.push("bioestimuladores-pratica");
+    } else if (ehTeorica || ehPraticaComum) {
+      chaves.push("bioestimuladores");
     }
   }
 
@@ -365,20 +309,16 @@ if (
   ) {
     if (ehPraticaClinica) {
       chaves.push("pratica-clinica-preenchedores");
-    } else if (ehTeorica) {
-      chaves.push("preenchedores-teorica");
-    } else if (ehPraticaComum) {
-      chaves.push("preenchedores-pratica");
+    } else if (ehTeorica || ehPraticaComum) {
+      chaves.push("preenchedores");
     }
   }
 
   if (n.includes("fios de sustentacao")) {
     if (ehPraticaClinica) {
       chaves.push("pratica-clinica-fios");
-    } else if (ehTeorica) {
-      chaves.push("fios-sustentacao-teorica");
-    } else if (ehPraticaComum) {
-      chaves.push("fios-sustentacao-pratica");
+    } else if (ehTeorica || ehPraticaComum) {
+      chaves.push("fios-sustentacao");
     }
   }
 
@@ -728,7 +668,7 @@ function turmasDisponiveis() {
 
   if (disciplina) {
     lista = lista.filter(item =>
-      disciplinaCorrespondeAoFiltro(
+      disciplinaPertenceAMatriz(
         item.disciplina,
         disciplina
       )
@@ -840,7 +780,7 @@ function atualizarFiltros() {
   if (disciplinaAtual) {
     listaSemUnidade =
       listaSemUnidade.filter(item =>
-        disciplinaCorrespondeAoFiltro(
+        disciplinaPertenceAMatriz(
           item.disciplina,
           disciplinaAtual
         )
@@ -877,14 +817,6 @@ function atualizarFiltros() {
 
 }
 
-function disciplinaCorrespondeAoFiltro(disciplina, chaveSelecionada) {
-  const familia = chaveSelecionada.replace(/-(?:teorica|pratica(?:-[123])?)$/, "");
-  const chaves = MATRIZ_CURRICULAR
-    .filter(item => item.chave.replace(/-(?:teorica|pratica(?:-[123])?)$/, "") === familia)
-    .map(item => item.chave);
-  return chaves.some(chave => disciplinaPertenceAMatriz(disciplina, chave));
-}
-
 function filtrarDados() {
   const mes =
     selects.mes.value;
@@ -910,7 +842,7 @@ function filtrarDados() {
 
     const correspondeDisciplina =
       !disciplina ||
-      disciplinaCorrespondeAoFiltro(
+      disciplinaPertenceAMatriz(
         item.disciplina,
         disciplina
       );
@@ -986,21 +918,25 @@ function partesDaDisciplina(item) {
   };
 }
 
+function unidadeSincrona(unidade) {
+  return /\bsincronas?\b/.test(normalizar(unidade));
+}
+
 function textoUnidade(unidade) {
   const texto = unidade || "Unidade não informada";
-  if (normalizar(texto).includes("sincrona")) {
+  if (unidadeSincrona(texto)) {
     return `<span class="cabecalho-sincrona">${escaparHtml(texto)}</span> <span class="cabecalho-ao-vivo">(ao vivo)</span>`;
   }
   return escaparHtml(texto);
 }
 
 function textoModalidade(modalidade, aula) {
-  const sincrona = aula && MATRIZ_CURRICULAR.some(disciplina =>
+  const sincrona = unidadeSincrona(aula?.unidade) || aula && MATRIZ_CURRICULAR.some(disciplina =>
     disciplina.grupo === "Aulas Síncronas" &&
     disciplinaPertenceAMatriz(aula.disciplina, disciplina.chave)
   );
   if (sincrona) {
-    return '<span class="modalidade-sincrona">Aula síncrona</span> <span class="modalidade-ao-vivo">(ao vivo)</span>';
+    return '<span class="modalidade-sincrona">Aula Teórica</span> <span class="modalidade-ao-vivo">(ao vivo)</span>';
   }
   if (["teoria", "teorica"].includes(normalizar(modalidade))) {
     return '<span class="modalidade-teoria">Aula Teórica</span> <span class="modalidade-presencial">(Presencial)</span>';
@@ -1168,17 +1104,9 @@ function consultar() {
     return;
   }
 
-  const aulasDaDisciplina =
-    listaFiltrada.filter(item =>
-      disciplinaCorrespondeAoFiltro(
-        item.disciplina,
-        disciplinaSelecionada
-      )
-    );
-
   let html = "";
 
-  if (!aulasDaDisciplina.length) {
+  if (!listaFiltrada.length) {
     if (aulasRealizadas.checked) {
       listaResultado.innerHTML = "";
       listaResultado.classList.add(
@@ -1197,7 +1125,7 @@ function consultar() {
 
     html = cardSemData(disciplinaMatriz);
   } else {
-    html = renderizarCards(aulasDaDisciplina);
+    html = renderizarCards(listaFiltrada);
   }
 
   estadoInicial.classList.add(
